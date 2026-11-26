@@ -10,13 +10,22 @@
 // Di luar wadah penilai, MAKEFUN_OUTPUT_DIR menggantikan /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+function countFiles(dir) {
+  let n = 0;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    n += statSync(p).isDirectory() ? countFiles(p) : 1;
+  }
+  return n;
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
@@ -39,3 +48,9 @@ writeFileSync(
     app_max_bytes: 16777216,
   }),
 );
+
+// Ringkasan run, supaya yang menjalankan langsung tahu hasil penyerahannya lengkap.
+const appFiles = countFiles(join(out, 'app'));
+const shots = existsSync(join(out, 'screenshots')) ? readdirSync(join(out, 'screenshots')).length : 0;
+const dossierBytes = statSync(join(out, 'dossier.json')).size;
+console.log(`StatNusa handed in: ${appFiles} app files, ${shots} screenshots, dossier.json ${dossierBytes} bytes -> ${out}`);
