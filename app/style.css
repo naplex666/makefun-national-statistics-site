@@ -1,0 +1,216 @@
+/* StatNusa — gaya situs. Satu file, tanpa font atau gambar luar: semua sistem. */
+
+:root {
+  --ink: #17251d;
+  --muted: #5b6b60;
+  --paper: #f7f4ec;
+  --card: #fffdf7;
+  --line: #ddd6c4;
+  --green: #0e5a43;
+  --green-deep: #0a4232;
+  --amber: #c2410c;
+  --amber-soft: #fdeede;
+  --green-soft: #e3efe8;
+  --gold: #b7791f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: var(--green); }
+a:hover { color: var(--amber); }
+
+/* Header */
+.site-header {
+  background: var(--green-deep);
+  color: #f2f7f3;
+}
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font: 700 24px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.2px;
+}
+.brand-mark { color: #f0b429; margin-right: 6px; }
+.site-header nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-header nav a {
+  color: #cfe3d6;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+.site-header nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.site-header nav a.active { background: #f0b429; color: #17251d; font-weight: 700; }
+
+/* Judul halaman */
+.page-head { padding: 28px 0 8px; }
+.page-head h1 {
+  margin: 0 0 6px;
+  font: 700 38px/1.15 Georgia, "Times New Roman", serif;
+  color: var(--green-deep);
+}
+.lede { font-size: 18px; color: var(--muted); max-width: 72ch; margin: 0 0 8px; }
+.updated { font-size: 14px; color: var(--muted); }
+
+/* Kartu KPI */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  list-style: none;
+  margin: 20px 0;
+  padding: 0;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.kpi.warm { border-top-color: var(--amber); }
+.kpi .k-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi .k-value {
+  font: 700 32px/1.15 Georgia, "Times New Roman", serif;
+  color: var(--green-deep);
+  margin: 4px 0 2px;
+}
+.kpi .k-note { font-size: 14px; color: var(--muted); }
+.kpi .k-source { font-size: 12px; color: #8a938a; }
+
+/* Kartu umum */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 18px 0;
+}
+.card h2 {
+  margin: 0 0 4px;
+  font: 700 24px/1.2 Georgia, "Times New Roman", serif;
+  color: var(--green-deep);
+}
+.card h3 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+  color: var(--green-deep);
+}
+.card p { margin: 6px 0; }
+.source { font-size: 13px; color: var(--muted); }
+.source b { color: var(--ink); }
+
+/* Dua kolom */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cols .card { margin: 0; }
+
+/* Grafik SVG */
+.chart { width: 100%; height: auto; display: block; margin-top: 10px; }
+.chart .bar { fill: var(--green); }
+.chart .bar.hot { fill: var(--amber); }
+.chart .line-path { fill: none; stroke: var(--green); stroke-width: 3; }
+.chart .line-dot { fill: var(--amber); stroke: #fff; stroke-width: 1.5; }
+.chart .axis { stroke: #c9c2ae; stroke-width: 1; }
+.chart .grid { stroke: #ece7d8; stroke-width: 1; }
+.chart text { font: 12px system-ui, sans-serif; fill: #4c5a51; }
+.chart .val { font-weight: 700; fill: var(--ink); }
+
+/* Tabel */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 15px;
+}
+table.data th, table.data td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+table.data th { background: var(--green-soft); color: var(--green-deep); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:hover td { background: #faf7ee; }
+
+/* Kontrol */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 14px 0 4px;
+}
+.controls input[type="search"] {
+  flex: 1 1 220px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.controls button {
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+}
+.controls button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.controls button:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Daftar fakta */
+.facts { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.facts li { padding-left: 18px; position: relative; }
+.facts li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 4px; }
+.facts b { color: var(--green-deep); }
+
+/* Pita sorotan */
+.callout {
+  background: var(--amber-soft);
+  border-left: 5px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.callout p { margin: 4px 0; }
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  padding: 24px 0 36px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.site-footer p { margin: 6px 0; }
+
+.notfound { padding: 40px 0; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .cols { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .page-head h1 { font-size: 30px; }
+  .kpi .k-value { font-size: 26px; }
+  .site-header nav a { padding: 6px 8px; font-size: 14px; }
+}
