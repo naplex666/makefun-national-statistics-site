@@ -65,7 +65,7 @@ a:hover { color: var(--amber); }
 .site-header nav a.active { background: #f0b429; color: #17251d; font-weight: 700; }
 
 /* Judul halaman */
-.page-head { padding: 28px 0 8px; }
+.page-head { padding: 24px 0 8px; }
 .page-head.home-head { padding: 18px 0 4px; }
 .page-head.home-head h1 { font-size: 32px; }
 .page-head.home-head .lede { font-size: 16px; margin-bottom: 4px; }
@@ -86,14 +86,14 @@ a:hover { color: var(--amber); }
   margin: 20px 0;
   padding: 0;
 }
-.kpis.six { grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 14px 0; }
+.kpis.six { grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 12px 0; }
 .kpis.six .kpi { padding: 10px 12px; }
 .kpis.six .kpi .k-value { font-size: 23px; }
 .kpis.six .kpi .k-note { font-size: 12px; line-height: 1.4; }
 
 /* Dua chart beranda berdampingan */
-.home-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 4px 0 18px; }
-.chart-card { padding: 16px 18px; margin: 0; }
+.home-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 4px 0 14px; }
+.chart-card { padding: 14px 18px; margin: 0; }
 .chart-card h2 { font-size: 20px; }
 .chart-card p { font-size: 14px; margin: 4px 0; }
 
@@ -130,8 +130,8 @@ a:hover { color: var(--amber); }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 20px 22px;
-  margin: 18px 0;
+  padding: 18px 22px;
+  margin: 16px 0;
 }
 .card h2 {
   margin: 0 0 4px;

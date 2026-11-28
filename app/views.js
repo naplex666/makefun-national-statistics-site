@@ -1,8 +1,7 @@
 // Halaman-halaman yang dimuat pertama: Beranda, Ekonomi, Masyarakat, Tentang.
 // Tampilan dirakit dari data.js menjadi HTML; setiap angka membawa sumber dan tahunnya.
 
-import { headlines, populationSeries, gdpGrowthSeries, inflationSeries, unemploymentSeries, povertySeries, quickFacts, trade2024, meta, humanDevelopment, labour2024, jobsBySector, ipmSeries, tradeDetail2024, topExports, tourism2024, reserves2024 } from './data.js';
-import { topProvinces } from './data-provinces.js';
+import { headlines, populationSeries, gdpGrowthSeries, inflationSeries, unemploymentSeries, povertySeries, quickFacts, trade2024, meta, humanDevelopment, labour2024, jobsBySector, ipmSeries, tradeDetail2024, topExports, tourism2024, reserves2024, top10Provinces } from './data.js';
 import { lineChart, barChart } from './charts.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -23,7 +22,7 @@ function kpiCards(list = headlines, extra = '') {
 // Beranda v2: dalam viewport pertama sudah terlihat 6 kartu KPI, satu line chart
 // (penduduk) dan satu bar chart (10 provinsi terpadat) — dua kolom berdampingan.
 export function home() {
-  const top10 = topProvinces.slice(0, 10).map((p) => ({ label: p.name, value: p.pop / 1000 }));
+  const top10 = top10Provinces.map((p) => ({ label: p.name, value: p.pop / 1000 }));
   return `<div class="page-head home-head">
   <h1>Indonesia dalam angka</h1>
   <p class="lede">Penduduk, ekonomi, dan masyarakat Indonesia — angka resmi terbaru, lengkap dengan sumber dan tahunnya.</p>
@@ -34,14 +33,14 @@ ${kpiCards(headlines.slice(0, 6), 'six')}
 <section class="card chart-card">
   <h2>Penduduk 2015–2024: 281,6 juta jiwa</h2>
   <p>Bertambah 26,1 juta jiwa dalam satu dekade; laju tumbuh melambat ke 1,11%.</p>
-  ${lineChart(populationSeries, { unit: ' jt', digits: 1, height: 185 })}
+  ${lineChart(populationSeries, { unit: ' jt', digits: 1, height: 165 })}
   <p class="source"><b>Sumber:</b> BPS, Proyeksi Penduduk Interim, 2015–2024.</p>
   <p><a href="#/penduduk">Halaman Penduduk &rarr;</a></p>
 </section>
 <section class="card chart-card">
   <h2>10 provinsi terpadat, 2024</h2>
   <p>Tiga provinsi di Jawa menampung 130 juta jiwa — hampir separuh penduduk.</p>
-  ${barChart(top10, { unit: ' jt', digits: 1, rowH: 25, padL: 128 })}
+  ${barChart(top10, { unit: ' jt', digits: 1, rowH: 22, padL: 128 })}
   <p class="source"><b>Sumber:</b> BPS, Proyeksi Penduduk Interim, 2024.</p>
   <p><a href="#/provinsi">Tabel provinsi &rarr;</a></p>
 </section>
@@ -83,13 +82,13 @@ export function economy() {
 <section class="card">
   <h2>Pertumbuhan PDB, 2015–2024</h2>
   <p>Setelah jatuh 2,07% pada 2020 saat pandemi, ekonomi pulih dan tumbuh stabil di atas 5% selama tiga tahun terakhir. Lapangan usaha dengan pertumbuhan tertinggi pada 2024 adalah Jasa Lainnya (9,80%).</p>
-  ${lineChart(gdpGrowthSeries, { unit: '%', digits: 2, height: 170 })}
+  ${lineChart(gdpGrowthSeries, { unit: '%', digits: 2, height: 150 })}
   <p class="source"><b>Sumber:</b> BPS, Berita Resmi Statistik pertumbuhan ekonomi, 2015–2024.</p>
 </section>
 <section class="card">
   <h2>Inflasi, 2015–2024</h2>
   <p>Inflasi melonjak ke 5,51% pada 2022 saat harga energi dunia naik, lalu turun cepat: 2,61% pada 2023 dan 1,57% pada 2024.</p>
-  ${lineChart(inflationSeries, { unit: '%', digits: 2, height: 170 })}
+  ${lineChart(inflationSeries, { unit: '%', digits: 2, height: 150 })}
   <p class="source"><b>Sumber:</b> BPS, Berita Resmi Statistik inflasi, 2015–2024.</p>
 </section>
 <section class="card">

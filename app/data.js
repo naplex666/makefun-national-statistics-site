@@ -214,6 +214,24 @@ export const topExports = [
   { label: 'Besi & baja', value: 10.37 },
 ];
 
+// Sepuluh provinsi terpadat, 2024 (ribu jiwa) — salinan ringkas dari
+// data-provinces.js (BPS, Proyeksi Penduduk Interim 2020–2023). Hanya untuk
+// grafik batang beranda, supaya views.js tidak perlu mengimpor seluruh data
+// provinsi ke muatan pertama; halaman Provinsi tetap memakai data-provinces.js
+// lengkap lewat dynamic import. Angkanya sama persis dengan topProvinces.
+export const top10Provinces = [
+  { name: 'Jawa Barat', pop: 50345.2 },
+  { name: 'Jawa Timur', pop: 41814.5 },
+  { name: 'Jawa Tengah', pop: 37892.3 },
+  { name: 'Sumatera Utara', pop: 15588.5 },
+  { name: 'Banten', pop: 12431.4 },
+  { name: 'DKI Jakarta', pop: 10684.9 },
+  { name: 'Sulawesi Selatan', pop: 9463.4 },
+  { name: 'Lampung', pop: 9419.6 },
+  { name: 'Sumatera Selatan', pop: 8837.3 },
+  { name: 'Riau', pop: 6728.1 },
+];
+
 // Pariwisata dan cadangan devisa 2024 — BPS dan Bank Indonesia.
 export const tourism2024 = {
   visitors: '13,90 jt',
