@@ -8,6 +8,7 @@
 //   #/ekonomi         Ekonomi
 //   #/masyarakat      Masyarakat
 //   #/provinsi        Provinsi (tabel + cari + urut)
+//   #/perbandingan   Perbandingan ASEAN
 //   #/tentang         Tentang & sumber
 
 import { home, economy, people, about, missing } from './views.js';
@@ -36,6 +37,11 @@ async function render() {
   } else if (route === 'masyarakat') {
     document.title = 'Masyarakat | StatNusa';
     html = people();
+  } else if (route === 'perbandingan') {
+    // Muat belakangan: halaman + data ASEAN tidak ikut muatan pertama.
+    const mod = await import('./views-compare.js');
+    document.title = 'Perbandingan ASEAN | StatNusa';
+    html = mod.comparison();
   } else if (route === 'tentang') {
     document.title = 'Tentang & Sumber | StatNusa';
     html = about();

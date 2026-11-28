@@ -67,10 +67,8 @@ ${dots}${labels}${valueLabels}
 }
 
 // Grafik batang horizontal: deret {label, value}. Batang terpanjang mendapat warna sorot.
-export function barChart(rows, { unit = '', digits = 1 } = {}) {
+export function barChart(rows, { unit = '', digits = 1, rowH = 34, padL = 150 } = {}) {
   const width = 760;
-  const rowH = 34;
-  const padL = 150;
   const padR = 90;
   const padT = 8;
   const height = padT + rows.length * rowH + 8;

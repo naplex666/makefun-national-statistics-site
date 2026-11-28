@@ -40,3 +40,17 @@ export const provincesByIsland = [
   { island: 'Bali & Nusa Tenggara', names: ['Bali', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur'] },
   { island: 'Maluku & Papua', names: ['Maluku', 'Maluku Utara', 'Papua', 'Papua Barat', 'Papua Selatan', 'Papua Tengah', 'Papua Pegunungan', 'Papua Barat Daya'] },
 ];
+
+// Sebaran penduduk menurut pulau, Semester I 2024 — Ditjen Dukcapil Kemendagri,
+// Data Kependudukan Bersih (DKB) Semester I 2024. Total 282.477.584 jiwa (data
+// administrasi kependudukan; sedikit di atas proyeksi BPS 281,6 juta jiwa karena
+// cara hitungnya berbeda).
+export const islandShares = [
+  { island: 'Jawa', pop: 157.39, share: 55.93 },
+  { island: 'Sumatera', pop: 61.58, share: 21.81 },
+  { island: 'Sulawesi', pop: 20.78, share: 7.36 },
+  { island: 'Kalimantan', pop: 17.45, share: 6.18 },
+  { island: 'Bali & Nusa Tenggara', pop: 15.71, share: 5.56 },
+  { island: 'Papua', pop: 5.65, share: 2.0 },
+  { island: 'Maluku', pop: 3.08, share: 1.17 },
+];

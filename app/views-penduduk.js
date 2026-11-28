@@ -2,7 +2,8 @@
 // data-provinsi, supaya muatan pertama beranda tetap ringan.
 
 import { populationSeries, meta } from './data.js';
-import { topProvinces, nationalTotal, densest, provincesByIsland } from './data-provinces.js';
+import { topProvinces, nationalTotal, densest, provincesByIsland, islandShares } from './data-provinces.js';
+import { ipmProvinces } from './data.js';
 import { lineChart, barChart } from './charts.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -59,7 +60,7 @@ export function provinces() {
 
   return `<div class="page-head">
   <h1>Provinsi</h1>
-  <p class="lede">Dua belas provinsi dengan penduduk terbanyak — cari berdasarkan nama, atau urutkan menurut jumlah penduduk.</p>
+  <p class="lede">Dua belas provinsi dengan penduduk terbanyak (BPS 2024) — plus sebaran penduduk menurut pulau (Dukcapil 2024). Cari berdasarkan nama, atau urutkan menurut jumlah penduduk.</p>
   <p class="updated">Terakhir diperbarui: ${esc(meta.updated)} · Total nasional: 281,6 juta jiwa (BPS, 2024)</p>
 </div>
 <div class="controls">
@@ -77,6 +78,15 @@ export function provinces() {
 </section>
 <div class="cols">
   <section class="card">
+    <h2>Sebaran menurut pulau</h2>
+    <p>Penduduk (juta jiwa) dan pangsa, Semester I 2024 — Jawa sendiri menampung lebih dari separuh penduduk Indonesia.</p>
+    <table class="data">
+      <thead><tr><th>Pulau</th><th class="num">Penduduk</th><th class="num">Pangsa</th></tr></thead>
+      <tbody>${islandShares.map((g) => `<tr><td>${esc(g.island)}</td><td class="num">${fmtId(g.pop, 2)} jt</td><td class="num">${fmtId(g.share, 2)}%</td></tr>`).join('')}</tbody>
+    </table>
+    <p class="source"><b>Sumber:</b> Ditjen Dukcapil Kemendagri, Data Kependudukan Bersih Semester I 2024 (total 282,48 jt jiwa — data administrasi, sedikit di atas proyeksi BPS).</p>
+  </section>
+  <section class="card">
     <h2>Kepadatan tertinggi</h2>
     <p>Jiwa per km², 2024 — DKI Jakarta 100 kali lebih padat dari rata-rata nasional.</p>
     <table class="data">
@@ -84,14 +94,17 @@ export function provinces() {
       <tbody>${densest.map((d) => `<tr><td>${esc(d.name)}</td><td class="num">${fmtId(d.density, 0)}</td></tr>`).join('')}</tbody>
     </table>
     <p class="source"><b>Sumber:</b> BPS, 2024.</p>
+    <h3>IPM provinsi 2024</h3>
+    <p>IPM tertinggi ${esc(ipmProvinces[0].name)} (<b>${fmtId(ipmProvinces[0].value, 2)}</b>), terendah ${esc(ipmProvinces[1].name)} (<b>${fmtId(ipmProvinces[1].value, 2)}</b>).</p>
+    <p class="source"><b>Sumber:</b> BPS, 2024.</p>
   </section>
-  <section class="card">
-    <h2>Semua 38 provinsi</h2>
-    <p>Indonesia punya 38 provinsi di enam gugus pulau. Angka penduduk lengkap per provinsi diterbitkan BPS setiap tahun; tabel di atas memuat 12 yang terpadat.</p>
-    ${provincesByIsland.map((g) => `<h3>${esc(g.island)}</h3><p>${g.names.map(esc).join(', ')}</p>`).join('')}
-    <p class="source"><b>Sumber:</b> Kemendagri, 2024.</p>
-  </section>
-</div>`;
+</div>
+<section class="card">
+  <h2>Semua 38 provinsi</h2>
+  <p>Indonesia punya 38 provinsi di enam gugus pulau. Angka penduduk lengkap per provinsi diterbitkan BPS setiap tahun; tabel di atas memuat 12 yang terpadat.</p>
+  ${provincesByIsland.map((g) => `<h3>${esc(g.island)}</h3><p>${g.names.map(esc).join(', ')}</p>`).join('')}
+  <p class="source"><b>Sumber:</b> Kemendagri, 2024.</p>
+</section>`;
 }
 
 // Dipanggil sesudah halaman provinsi dirender: pasang pendengar pada kontrol.

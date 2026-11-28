@@ -151,3 +151,77 @@ export const trade2024 = {
   surplus: 'US$31,04 miliar',
   source: 'BPS, 2025',
 };
+
+// --- Tambahan v2: indikator pembangunan manusia, ketenagakerjaan, perdagangan,
+// pariwisata, dan cadangan devisa. Semua angka 2024, masing-masing menyebut sumber. ---
+
+// Indeks Pembangunan Manusia, 2020–2024 — BPS, publikasi IPM 2024.
+export const ipmSeries = [
+  { year: 2020, value: 72.81 },
+  { year: 2021, value: 73.16 },
+  { year: 2022, value: 73.77 },
+  { year: 2023, value: 74.39 },
+  { year: 2024, value: 75.02 },
+];
+
+// Komponen IPM 2024 — BPS, publikasi IPM 2024 (rilis 15 November 2024).
+export const humanDevelopment = [
+  { label: 'IPM', value: '75,02', note: 'kategori tinggi, naik 0,63 poin dari 74,39 pada 2023', source: 'BPS, 2024' },
+  { label: 'Rata-rata lama sekolah', value: '8,85 thn', note: 'penduduk usia 25 tahun ke atas', source: 'BPS, 2024' },
+  { label: 'Harapan lama sekolah', value: '13,21 thn', note: 'anak usia 7 tahun ke atas', source: 'BPS, 2024' },
+  { label: 'Melek aksara 15+', value: '96,67%', note: 'laki-laki 97,69%, perempuan 95,66%', source: 'BPS, 2024' },
+];
+
+// IPM provinsi tertinggi dan terendah 2024 — BPS.
+export const ipmProvinces = [
+  { name: 'DKI Jakarta', value: 84.15, note: 'tertinggi, kategori sangat tinggi' },
+  { name: 'Papua Pegunungan', value: 54.43, note: 'terendah di Indonesia' },
+];
+
+// Ketenagakerjaan, Agustus 2024 — BPS, Booklet Sakernas Agustus 2024.
+export const labour2024 = {
+  workingAge: '215,37 jt orang',
+  labourForce: '152,11 jt orang',
+  employed: '144,64 jt orang',
+  tpak: '70,63%',
+  source: 'BPS Sakernas, 2024',
+};
+
+// Penduduk bekerja menurut lapangan pekerjaan utama, Agustus 2024 (%)
+// — BPS, Booklet Sakernas Agustus 2024.
+export const jobsBySector = [
+  { label: 'Pertanian', value: 28.18 },
+  { label: 'Industri pengolahan', value: 18.89 },
+  { label: 'Perdagangan', value: 13.83 },
+  { label: 'Konstruksi', value: 7.79 },
+  { label: 'Akomodasi & makan minum', value: 6.55 },
+  { label: 'Pendidikan', value: 4.95 },
+];
+
+// Perdagangan luar negeri 2024, perincian — BPS (via Kemendag PDSI / Kemenkeu BKF).
+export const tradeDetail2024 = {
+  nonOilGas: 'US$248,83 miliar',
+  oilGas: 'US$15,88 miliar',
+  industryShare: '74,25%',
+  source: 'BPS, 2025',
+};
+
+// Tiga komoditas ekspor nonmigas terbesar 2024, pangsa terhadap total ekspor
+// nonmigas (%) — BPS / Kemenkeu BKF, 2025.
+export const topExports = [
+  { label: 'Bahan bakar mineral', value: 15.94 },
+  { label: 'Lemak & minyak nabati', value: 10.78 },
+  { label: 'Besi & baja', value: 10.37 },
+];
+
+// Pariwisata dan cadangan devisa 2024 — BPS dan Bank Indonesia.
+export const tourism2024 = {
+  visitors: '13,90 jt',
+  growth: '+19,05%',
+  source: 'BPS, 2025',
+};
+export const reserves2024 = {
+  value: 'US$155,7 miliar',
+  note: 'akhir Desember 2024 — setara 6,7 bulan impor',
+  source: 'Bank Indonesia, 2025',
+};

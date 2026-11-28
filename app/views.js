@@ -1,13 +1,14 @@
 // Halaman-halaman yang dimuat pertama: Beranda, Ekonomi, Masyarakat, Tentang.
 // Tampilan dirakit dari data.js menjadi HTML; setiap angka membawa sumber dan tahunnya.
 
-import { headlines, populationSeries, gdpGrowthSeries, inflationSeries, unemploymentSeries, povertySeries, quickFacts, trade2024, meta } from './data.js';
-import { lineChart } from './charts.js';
+import { headlines, populationSeries, gdpGrowthSeries, inflationSeries, unemploymentSeries, povertySeries, quickFacts, trade2024, meta, humanDevelopment, labour2024, jobsBySector, ipmSeries, tradeDetail2024, topExports, tourism2024, reserves2024 } from './data.js';
+import { topProvinces } from './data-provinces.js';
+import { lineChart, barChart } from './charts.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-function kpiCards() {
-  return `<ul class="kpis">${headlines
+function kpiCards(list = headlines, extra = '') {
+  return `<ul class="kpis${extra ? ` ${extra}` : ''}">${list
     .map(
       (k) => `<li class="kpi${k.warm ? ' warm' : ''}">
   <div class="k-label">${esc(k.label)}</div>
@@ -19,26 +20,38 @@ function kpiCards() {
     .join('')}</ul>`;
 }
 
+// Beranda v2: dalam viewport pertama sudah terlihat 6 kartu KPI, satu line chart
+// (penduduk) dan satu bar chart (10 provinsi terpadat) — dua kolom berdampingan.
 export function home() {
-  return `<div class="page-head">
+  const top10 = topProvinces.slice(0, 10).map((p) => ({ label: p.name, value: p.pop / 1000 }));
+  return `<div class="page-head home-head">
   <h1>Indonesia dalam angka</h1>
-  <p class="lede">Penduduk, ekonomi, dan masyarakat Indonesia — angka resmi terbaru, dijelaskan dengan bahasa yang mudah dibaca, lengkap dengan sumber dan tahunnya.</p>
+  <p class="lede">Penduduk, ekonomi, dan masyarakat Indonesia — angka resmi terbaru, lengkap dengan sumber dan tahunnya.</p>
   <p class="updated">Terakhir diperbarui: ${esc(meta.updated)} · Sumber: ${esc(meta.sourcesNote)}</p>
 </div>
-${kpiCards()}
-<section class="card">
-  <h2>Penduduk terus bertambah, tapi melambat</h2>
-  <p>Jumlah penduduk Indonesia mencapai <b>281,6 juta jiwa</b> pada pertengahan 2024, naik sekitar 2,9 juta dari tahun sebelumnya. Laju tumbuhnya 1,11% — lebih lambat dari satu dekade lalu, ketika penduduk bertambah lebih dari 3 juta jiwa per tahun.</p>
-  ${lineChart(populationSeries, { unit: ' jt', digits: 1 })}
-  <p class="source"><b>Sumber:</b> BPS, Proyeksi Penduduk Interim 2020–2023 (pertengahan tahun), 2015–2024.</p>
-  <p><a href="#/penduduk">Lihat halaman Penduduk &rarr;</a></p>
+${kpiCards(headlines.slice(0, 6), 'six')}
+<div class="home-charts">
+<section class="card chart-card">
+  <h2>Penduduk 2015–2024: 281,6 juta jiwa</h2>
+  <p>Bertambah 26,1 juta jiwa dalam satu dekade; laju tumbuh melambat ke 1,11%.</p>
+  ${lineChart(populationSeries, { unit: ' jt', digits: 1, height: 185 })}
+  <p class="source"><b>Sumber:</b> BPS, Proyeksi Penduduk Interim, 2015–2024.</p>
+  <p><a href="#/penduduk">Halaman Penduduk &rarr;</a></p>
 </section>
+<section class="card chart-card">
+  <h2>10 provinsi terpadat, 2024</h2>
+  <p>Tiga provinsi di Jawa menampung 130 juta jiwa — hampir separuh penduduk.</p>
+  ${barChart(top10, { unit: ' jt', digits: 1, rowH: 25, padL: 128 })}
+  <p class="source"><b>Sumber:</b> BPS, Proyeksi Penduduk Interim, 2024.</p>
+  <p><a href="#/provinsi">Tabel provinsi &rarr;</a></p>
+</section>
+</div>
 <section class="card">
-  <h2>Ekonomi tumbuh di atas 5%</h2>
-  <p>Ekonomi Indonesia tumbuh <b>5,03%</b> pada 2024 — tahun kelima berturut-turut di kisaran 5% setelah kontraksi pandemi 2020. Inflasi tahun 2024 hanya <b>1,57%</b>, terendah dalam satu dekade.</p>
-  ${lineChart(gdpGrowthSeries, { unit: '%', digits: 2 })}
-  <p class="source"><b>Sumber:</b> BPS, Berita Resmi Statistik, 2015–2024.</p>
-  <p><a href="#/ekonomi">Lihat halaman Ekonomi &rarr;</a></p>
+  <h2>Pembangunan manusia 2024: IPM 75,02</h2>
+  <ul class="mini-facts">${humanDevelopment
+    .map((f) => `<li class="kpi"><div class="k-label">${esc(f.label)}</div><div class="k-value">${esc(f.value)}</div><div class="k-note">${esc(f.note)}</div><div class="k-source">Sumber: ${esc(f.source)}</div></li>`)
+    .join('')}</ul>
+  <p><a href="#/masyarakat">Halaman Masyarakat &rarr;</a> · <a href="#/perbandingan">Bandingkan dengan ASEAN &rarr;</a></p>
 </section>
 <div class="cols">
   <section class="card">
@@ -50,7 +63,7 @@ ${kpiCards()}
   <section class="card">
     <h2>Kenapa angka ini penting?</h2>
     <p>Indonesia adalah negara keempat terpadat di dunia dan ekonomi terbesar ke-16 (Bank Dunia, 2024). Lebih dari separuh penduduknya tinggal di Pulau Jawa, dan hampir 7 dari 10 penduduk berusia 44 tahun ke bawah — bonus demografi yang hanya datang sekali.</p>
-    <p><a href="#/masyarakat">Lihat halaman Masyarakat &rarr;</a> · <a href="#/provinsi">Lihat halaman Provinsi &rarr;</a></p>
+    <p><a href="#/masyarakat">Halaman Masyarakat &rarr;</a> · <a href="#/provinsi">Halaman Provinsi &rarr;</a></p>
   </section>
 </div>`;
 }
@@ -70,20 +83,30 @@ export function economy() {
 <section class="card">
   <h2>Pertumbuhan PDB, 2015–2024</h2>
   <p>Setelah jatuh 2,07% pada 2020 saat pandemi, ekonomi pulih dan tumbuh stabil di atas 5% selama tiga tahun terakhir. Lapangan usaha dengan pertumbuhan tertinggi pada 2024 adalah Jasa Lainnya (9,80%).</p>
-  ${lineChart(gdpGrowthSeries, { unit: '%', digits: 2 })}
+  ${lineChart(gdpGrowthSeries, { unit: '%', digits: 2, height: 170 })}
   <p class="source"><b>Sumber:</b> BPS, Berita Resmi Statistik pertumbuhan ekonomi, 2015–2024.</p>
 </section>
 <section class="card">
   <h2>Inflasi, 2015–2024</h2>
   <p>Inflasi melonjak ke 5,51% pada 2022 saat harga energi dunia naik, lalu turun cepat: 2,61% pada 2023 dan 1,57% pada 2024.</p>
-  ${lineChart(inflationSeries, { unit: '%', digits: 2 })}
+  ${lineChart(inflationSeries, { unit: '%', digits: 2, height: 170 })}
   <p class="source"><b>Sumber:</b> BPS, Berita Resmi Statistik inflasi, 2015–2024.</p>
 </section>
 <section class="card">
   <h2>Perdagangan luar negeri 2024</h2>
-  <p>Ekspor Indonesia mencapai <b>${esc(trade2024.exports)}</b> sepanjang 2024, sementara impor <b>${esc(trade2024.imports)}</b> — surplus <b>${esc(trade2024.surplus)}</b>.</p>
-  <p class="source"><b>Sumber:</b> ${esc(trade2024.source)}.</p>
-</section>`;
+  <p>Ekspor Indonesia mencapai <b>${esc(trade2024.exports)}</b> sepanjang 2024, sementara impor <b>${esc(trade2024.imports)}</b> — surplus <b>${esc(trade2024.surplus)}</b>. Dari total ekspor, nonmigas <b>${esc(tradeDetail2024.nonOilGas)}</b> dan migas <b>${esc(tradeDetail2024.oilGas)}</b>; industri pengolahan menyumbang <b>${esc(tradeDetail2024.industryShare)}</b> ekspor nonmigas.</p>
+  <p class="source"><b>Sumber:</b> ${esc(trade2024.source)}; perincian BPS / Kemenkeu BKF, 2025.</p>
+</section>
+<section class="card">
+  <h2>Komoditas ekspor nonmigas terbesar, 2024</h2>
+  <p>Pangsa terhadap total ekspor nonmigas. Bahan bakar mineral — terutama batu bara — masih yang terbesar, diikuti lemak dan minyak nabati (minyak sawit) serta besi dan baja.</p>
+  ${barChart(topExports, { unit: '%', digits: 2, rowH: 34, padL: 170 })}
+  <p class="source"><b>Sumber:</b> BPS / Kemenkeu BKF, 2025.</p>
+</section>
+<ul class="kpis">
+  <li class="kpi"><div class="k-label">Wisatawan mancanegara</div><div class="k-value">${esc(tourism2024.visitors)}</div><div class="k-note">kunjungan 2024, naik ${esc(tourism2024.growth)} dari 2023</div><div class="k-source">Sumber: ${esc(tourism2024.source)}</div></li>
+  <li class="kpi"><div class="k-label">Cadangan devisa</div><div class="k-value">${esc(reserves2024.value)}</div><div class="k-note">${esc(reserves2024.note)}</div><div class="k-source">Sumber: ${esc(reserves2024.source)}</div></li>
+</ul>`;
 }
 
 export function people() {
@@ -103,6 +126,18 @@ export function people() {
   <p>Tingkat pengangguran terbuka sempat melonjak ke 7,07% pada Agustus 2020, lalu turun tiap tahun hingga 4,91% pada Agustus 2024 — di bawah level sebelum pandemi. Jumlah penganggur saat itu 7,47 juta orang, dan angkatan kerja 152,1 juta orang.</p>
   ${lineChart(unemploymentSeries, { unit: '%', digits: 2 })}
   <p class="source"><b>Sumber:</b> BPS, Survei Angkatan Kerja Nasional (Sakernas) Agustus, 2015–2024.</p>
+</section>
+<section class="card">
+  <h2>IPM naik lima tahun berturut-turut, 2020–2024</h2>
+  <p>Indeks Pembangunan Manusia mencapai <b>75,02</b> pada 2024 (kategori tinggi), naik 0,63 poin dari 74,39 pada 2023. Rata-rata lama sekolah <b>8,85 tahun</b>, harapan lama sekolah <b>13,21 tahun</b>, dan <b>96,67%</b> penduduk usia 15 tahun ke atas sudah melek aksara. IPM tertinggi ada di DKI Jakarta (84,15), terendah di Papua Pegunungan (54,43).</p>
+  ${lineChart(ipmSeries, { unit: '', digits: 2, height: 210 })}
+  <p class="source"><b>Sumber:</b> BPS, publikasi Indeks Pembangunan Manusia 2024 (rilis 15 November 2024).</p>
+</section>
+<section class="card">
+  <h2>Di mana orang Indonesia bekerja, Agustus 2024</h2>
+  <p>Angkatan kerja <b>${esc(labour2024.labourForce)}</b> dari <b>${esc(labour2024.workingAge)}</b> penduduk usia kerja — TPAK <b>${esc(labour2024.tpak)}</b>. Yang bekerja <b>${esc(labour2024.employed)}</b>, dan sektor terbesarnya masih pertanian.</p>
+  ${barChart(jobsBySector, { unit: '%', digits: 2, rowH: 30, padL: 170 })}
+  <p class="source"><b>Sumber:</b> ${esc(labour2024.source)}.</p>
 </section>
 <section class="card">
   <h2>Kemiskinan, September 2015–2024</h2>
@@ -129,6 +164,9 @@ export function about() {
     <li><b>Badan Pusat Statistik (BPS)</b> — penduduk, PDB, inflasi, pengangguran (Sakernas), kemiskinan (Susenas), rasio gini. Publikasi: Berita Resmi Statistik dan proyeksi penduduk interim.</li>
     <li><b>Bank Dunia (World Development Indicators)</b> — PDB dalam dolar AS, PDB per kapita, angka harapan hidup.</li>
     <li><b>Badan Informasi Geospasial (BIG)</b> — jumlah pulau dan luas daratan.</li>
+    <li><b>Bank Indonesia</b> — cadangan devisa akhir Desember 2024.</li>
+    <li><b>Ditjen Dukcapil, Kementerian Dalam Negeri</b> — sebaran penduduk menurut pulau, Data Kependudukan Bersih Semester I 2024.</li>
+    <li><b>Kementerian Keuangan (BKF) / Kementerian Perdagangan</b> — perincian ekspor migas dan nonmigas 2024 menurut data BPS.</li>
     <li><b>APJII</b> — penetrasi pengguna internet 2024.</li>
     <li><b>Kementerian Dalam Negeri</b> — jumlah provinsi dan kabupaten/kota.</li>
   </ul>
